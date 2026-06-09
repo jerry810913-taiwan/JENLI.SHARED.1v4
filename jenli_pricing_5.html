@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勁立健身共享域 — 場租定價說明</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --j-blue:#00A0CA;--j-yellow:#E5E647;--j-black:#231815;
+  --bg:#ffffff;--bg-secondary:#f5f5f5;
+  --text-primary:#231815;--text-secondary:#666;
+  --border:#e0e0e0;--radius-md:8px;--radius-lg:12px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#f0f0f0;min-height:100vh;display:flex;justify-content:center;padding:2rem 1rem;}
+.container{background:var(--bg);border-radius:16px;padding:2rem;max-width:480px;width:100%;height:fit-content;}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2.5px solid var(--j-blue);}
+.brand-name{font-size:18px;font-weight:600;color:var(--text-primary);}
+.brand-sub{font-size:11px;color:var(--j-blue);margin-top:3px;letter-spacing:0.06em;}
+.sec{font-size:11px;font-weight:600;color:var(--text-secondary);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.5rem;}
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:0.875rem 1rem;}
+.card.featured{border:2px solid var(--j-blue);}
+.card.pilates{border:2px dashed var(--j-yellow);}
+.card-label{font-size:12px;color:var(--text-secondary);margin-bottom:5px;}
+.card-price{font-size:22px;font-weight:600;color:var(--j-blue);}
+.card-unit{font-size:11px;color:var(--text-secondary);margin-top:2px;}
+.card-add{font-size:11px;color:var(--j-black);background:var(--j-yellow);display:inline-block;padding:2px 7px;border-radius:var(--radius-md);margin-top:6px;font-weight:600;}
+.card-tag{font-size:11px;color:var(--j-blue);background:rgba(0,160,202,0.1);display:inline-block;padding:2px 7px;border-radius:var(--radius-md);margin-top:6px;}
+.badge{display:inline-block;background:var(--j-blue);color:#fff;font-size:11px;padding:2px 8px;border-radius:var(--radius-md);margin-bottom:6px;}
+.badge-yellow{display:inline-block;background:var(--j-yellow);color:var(--j-black);font-size:11px;padding:2px 8px;border-radius:var(--radius-md);margin-bottom:6px;font-weight:600;}
+.calc-box{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem;}
+.calc-box.pilates-box{border:1.5px dashed var(--j-yellow);margin-bottom:1.5rem;}
+.pilates-box-title{font-size:12px;font-weight:600;color:var(--j-black);margin-bottom:1rem;padding-bottom:8px;border-bottom:0.5px solid rgba(229,230,71,0.5);}
+.slider-row{margin-bottom:1.25rem;}
+.slider-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.slider-label{font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.slider-val{font-size:15px;font-weight:600;color:var(--text-primary);}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--border);border-radius:99px;outline:none;cursor:pointer;display:block;margin:4px 0;transition:background 0.2s;}
+input[type=range].capped{background:var(--j-yellow);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--j-blue);cursor:pointer;margin-top:-7px;box-shadow:0 1px 4px rgba(0,0,0,0.2);transition:background 0.2s;}
+input[type=range].capped::-webkit-slider-thumb{background:var(--j-yellow);}
+input[type=range].pilates-range::-webkit-slider-thumb{background:var(--j-yellow);}
+input[type=range].pilates-range{background:rgba(229,230,71,0.3);}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--j-blue);cursor:pointer;border:none;}
+input[type=range].capped::-moz-range-thumb{background:var(--j-yellow);}
+input[type=range].pilates-range::-moz-range-thumb{background:var(--j-yellow);}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;}
+.total-s{font-size:12px;color:var(--text-secondary);margin-top:4px;}
+.cap-wrap{margin-bottom:1.25rem;}
+.cap-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-bottom:6px;}
+.cap-bg{background:var(--bg-secondary);border-radius:99px;height:8px;overflow:hidden;}
+.cap-fill{height:100%;border-radius:99px;background:var(--j-blue);transition:width 0.2s,background 0.2s;}
+.cap-fill.full{background:var(--j-yellow);}
+.cap-tag{display:inline-block;margin-top:8px;font-size:12px;padding:4px 10px;border-radius:var(--radius-md);font-weight:600;}
+.cap-tag.on{background:var(--j-yellow);color:var(--j-black);}
+.cap-tag.off{background:var(--bg-secondary);color:var(--text-secondary);}
+.breakdown{border-top:0.5px solid var(--border);padding-top:1rem;display:flex;flex-direction:column;gap:8px;margin-bottom:1rem;}
+.br{display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);}
+.br .v{color:var(--text-primary);}
+.br.add .v{color:var(--j-blue);}
+.br.pilates-row .v{color:#b8a000;}
+.br.total{font-weight:600;color:var(--text-primary);border-top:0.5px solid var(--border);padding-top:8px;margin-top:2px;}
+.br.total .v{color:var(--text-primary);}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.metric{background:var(--bg-secondary);border-radius:var(--radius-md);padding:0.875rem;}
+.metric-label{font-size:11px;color:var(--text-secondary);margin-bottom:5px;}
+.metric-val{font-size:20px;font-weight:600;color:var(--j-blue);}
+.metric-val.capped{color:var(--j-yellow);}
+.metric-note{font-size:11px;color:var(--text-secondary);margin-top:3px;}
+.reserve-note{display:flex;align-items:flex-start;gap:8px;background:rgba(229,230,71,0.15);border:1px solid var(--j-yellow);border-radius:var(--radius-md);padding:0.75rem 1rem;margin-bottom:1rem;font-size:12px;color:var(--text-secondary);line-height:1.6;}
+.reserve-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.note{border-left:3px solid var(--j-yellow);background:var(--bg-secondary);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:0.875rem 1rem;font-size:12px;color:var(--text-secondary);line-height:1.7;}
+.note strong{color:var(--text-primary);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <svg width="48" height="48" viewBox="0 0 448.512 595.276" xmlns="http://www.w3.org/2000/svg">
+      <path fill-rule="nonzero" fill="rgb(85.064697%,90.490723%,24.580383%)" d="M127.546875 408.207031C103.6875 387.195312 95.496094 358.179688 99.363281 327.335938C105.292969 280.003906 129.105469 235.996094 169.269531 209.402344C179.9375 202.335938 191.066406 196.699219 203.519531 192.992188L203.539062 438.832031C177.636719 437.339844 147.027344 425.898438 127.546875 408.207031"/>
+      <path fill-rule="nonzero" fill="rgb(27.01416%,65.278625%,80.052185%)" d="M347.550781 319.675781C352.839844 349.421875 348.25 377.746094 328.082031 400.6875C308.121094 423.152344 274.171875 436.886719 244.488281 438.898438L244.492188 192.9375C281.1875 204.453125 311.578125 231.949219 329.359375 265.605469C338.375 282.664062 344.175781 300.691406 347.550781 319.675781"/>
+      <path fill-rule="nonzero" fill="rgb(27.01416%,65.278625%,80.052185%)" d="M290.550781 123.585938C306.828125 121.820312 320.472656 133.585938 322.179688 149.027344C323.90625 164.648438 312.398438 178.796875 296.941406 180.53125C281.320312 182.28125 267.269531 171.28125 265.230469 155.914062C263.136719 140.140625 274.09375 125.367188 290.550781 123.585938"/>
+    </svg>
+    <div>
+      <div class="brand-name">勁立健身共享域</div>
+      <div class="brand-sub">JENLI FITNESS · SHARED DOMAIN</div>
+    </div>
+  </div>
+
+  <div class="sec">重訓場租費用</div>
+  <div class="grid2">
+    <div class="card"><div class="card-label">一對一</div><div class="card-price">$280</div><div class="card-unit">元 / 堂（計入封頂）</div></div>
+    <div class="card"><div class="card-label">一對二</div><div class="card-price">$280</div><div class="card-unit">元 / 堂（計入封頂）</div><div class="card-add">另加 $120 / 堂</div></div>
+    <div class="card"><div class="card-label">一對三</div><div class="card-price">$280</div><div class="card-unit">元 / 堂（計入封頂）</div><div class="card-add">另加 $250 / 堂</div></div>
+    <div class="card"><div class="card-label">一對四</div><div class="card-price">$280</div><div class="card-unit">元 / 堂（計入封頂）</div><div class="card-add">另加 $350 / 堂</div></div>
+    <div class="card featured" style="grid-column:span 2;"><div class="badge">自動封頂</div><div class="card-label">場租月上限</div><div class="card-price">$9,800</div><div class="card-unit">第 36 堂場租起免費</div></div>
+  </div>
+
+  <div class="sec">器械皮拉提斯場租</div>
+  <div class="grid2">
+    <div class="card pilates"><div class="badge-yellow">需預約</div><div class="card-label">1 張床</div><div class="card-price">$300</div><div class="card-unit">元 / 堂（1 堂 = 1 小時）</div><div class="card-tag">不計入月封頂</div></div>
+    <div class="card pilates"><div class="badge-yellow">需預約</div><div class="card-label">2 張床</div><div class="card-price">$450</div><div class="card-unit">元 / 堂（1 堂 = 1 小時）</div><div class="card-tag">不計入月封頂</div></div>
+  </div>
+
+  <div class="reserve-note">
+    <div class="reserve-icon">📅</div>
+    <div>皮拉提斯床位需提前預約，請透過 LINE 官方帳號 <strong>@762urrzl</strong> 或來電 <strong>04-37007978</strong> 洽詢預約。</div>
+  </div>
+
+  <div class="sec">互動費用試算</div>
+  <div class="calc-box">
+    <div class="slider-row">
+      <div class="slider-top"><div class="slider-label"><div class="dot" style="background:#888;"></div>一對一堂數</div><div class="slider-val"><span id="s1-out">0</span> 堂</div></div>
+      <input type="range" id="s1" min="0" max="100" value="0" step="1">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><div class="slider-label"><div class="dot" style="background:#00A0CA;"></div>一對二堂數</div><div class="slider-val"><span id="s2-out">0</span> 堂</div></div>
+      <input type="range" id="s2" min="0" max="50" value="0" step="1">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><div class="slider-label"><div class="dot" style="background:#E5E647;outline:1px solid #ccc;"></div>一對三堂數</div><div class="slider-val"><span id="s3-out">0</span> 堂</div></div>
+      <input type="range" id="s3" min="0" max="50" value="0" step="1">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><div class="slider-label"><div class="dot" style="background:#231815;"></div>一對四堂數</div><div class="slider-val"><span id="s4-out">0</span> 堂</div></div>
+      <input type="range" id="s4" min="0" max="50" value="0" step="1">
+    </div>
+    <div class="total-s">總堂數：<span id="total-s">0</span> 堂</div>
+    <div style="height:12px;"></div>
+    <div class="cap-wrap">
+      <div class="cap-top"><span>場租封頂進度</span><span id="bar-label">$0 / $9,800</span></div>
+      <div class="cap-bg"><div class="cap-fill" id="cap-bar" style="width:0%;"></div></div>
+      <div id="cap-tag" class="cap-tag off">再 35 堂即封頂</div>
+    </div>
+    <div class="breakdown">
+      <div class="br"><span>場租費用（上限 $9,800）</span><span class="v" id="b-rent">$0</span></div>
+      <div class="br add" id="row2" style="display:none;"><span id="lbl2">一對二附加費</span><span class="v" id="b-add2">$0</span></div>
+      <div class="br add" id="row3" style="display:none;"><span id="lbl3">一對三附加費</span><span class="v" id="b-add3">$0</span></div>
+      <div class="br add" id="row4" style="display:none;"><span id="lbl4">一對四附加費</span><span class="v" id="b-add4">$0</span></div>
+      <div class="br add" id="row-split" style="display:none;"><span>封頂夥伴分攤費（當月收）</span><span class="v">$120</span></div>
+      <div class="br pilates-row" id="row-p1" style="display:none;"><span id="lbl-p1">皮拉提斯 1 床</span><span class="v" id="b-p1">$0</span></div>
+      <div class="br pilates-row" id="row-p2" style="display:none;"><span id="lbl-p2">皮拉提斯 2 床</span><span class="v" id="b-p2">$0</span></div>
+      <div class="br total"><span>當月總費用</span><span class="v" id="b-total">$0</span></div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">重訓場租</div><div class="metric-val" id="rent-out">$0</div><div class="metric-note" id="saved-note"></div></div>
+      <div class="metric"><div class="metric-label">人頭附加費</div><div class="metric-val" id="add-out">—</div><div class="metric-note">不計入封頂</div></div>
+      <div class="metric"><div class="metric-label">當月總費用</div><div class="metric-val" id="grand-out">$0</div><div class="metric-note" id="avg-out"></div></div>
+      <div class="metric"><div class="metric-label">封頂分攤費</div><div class="metric-val" id="split-out" style="color:#999;">—</div><div class="metric-note">達封頂當月收取</div></div>
+    </div>
+  </div>
+
+  <div class="calc-box pilates-box">
+    <div class="pilates-box-title">🧘 器械皮拉提斯試算（不計入封頂）</div>
+    <div class="slider-row">
+      <div class="slider-top"><div class="slider-label"><div class="dot" style="background:#E5E647;outline:1px solid #ccc;"></div>租 1 張床堂數</div><div class="slider-val"><span id="sp1-out">0</span> 堂</div></div>
+      <input type="range" id="sp1" min="0" max="50" value="0" step="1" class="pilates-range">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><div class="slider-label"><div class="dot" style="background:#E5E647;outline:1px solid #ccc;"></div>租 2 張床堂數</div><div class="slider-val"><span id="sp2-out">0</span> 堂</div></div>
+      <input type="range" id="sp2" min="0" max="50" value="0" step="1" class="pilates-range">
+    </div>
+    <div class="br pilates-row" style="margin-top:12px;">
+      <span>皮拉提斯費用合計</span>
+      <span class="v" id="p-total">$0</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>封頂說明：</strong>重訓所有課型的 $280 場租計入封頂，上限 $9,800（約 35 堂）。人頭附加費（一對二 +$120、一對三 +$250、一對四 +$350）不計入封頂。皮拉提斯場租（1 床 $300、2 床 $450）獨立計費，<strong>不計入月封頂</strong>，需提前預約。
+  </div>
+
+</div>
+<script>
+const CAP=9800,BASE=280,A2=120,A3=250,A4=350,PF1=300,PF2=450;
+function calc(){
+  const s1=+document.getElementById('s1').value;
+  const s2=+document.getElementById('s2').value;
+  const s3=+document.getElementById('s3').value;
+  const s4=+document.getElementById('s4').value;
+  const sp1=+document.getElementById('sp1').value;
+  const sp2=+document.getElementById('sp2').value;
+  const total=s1+s2+s3+s4;
+  document.getElementById('s1-out').textContent=s1;
+  document.getElementById('s2-out').textContent=s2;
+  document.getElementById('s3-out').textContent=s3;
+  document.getElementById('s4-out').textContent=s4;
+  document.getElementById('sp1-out').textContent=sp1;
+  document.getElementById('sp2-out').textContent=sp2;
+  document.getElementById('total-s').textContent=total;
+  const rawRent=total*BASE;
+  const rent=Math.min(rawRent,CAP);
+  const capped=rawRent>=CAP;
+  const add2=s2*A2,add3=s3*A3,add4=s4*A4,addAll=add2+add3+add4;
+  const splitFee=capped?120:0;
+  const p1=sp1*PF1,p2=sp2*PF2,pilates=p1+p2;
+  const grand=rent+addAll+splitFee+pilates;
+  const avg=total>0?Math.round((rent+addAll+splitFee)/total):0;
+  ['s1','s2','s3','s4'].forEach(id=>document.getElementById(id).classList.toggle('capped',capped));
+  document.getElementById('b-rent').textContent='$'+rent.toLocaleString();
+  document.getElementById('rent-out').textContent='$'+rent.toLocaleString();
+  document.getElementById('rent-out').className='metric-val'+(capped?' capped':'');
+  document.getElementById('saved-note').textContent=capped?'已封頂，省 $'+(rawRent-CAP).toLocaleString():'';
+  if(s2>0){document.getElementById('row2').style.display='flex';document.getElementById('lbl2').textContent='一對二附加費 ×'+s2+'堂';document.getElementById('b-add2').textContent='$'+add2.toLocaleString();}
+  else document.getElementById('row2').style.display='none';
+  if(s3>0){document.getElementById('row3').style.display='flex';document.getElementById('lbl3').textContent='一對三附加費 ×'+s3+'堂';document.getElementById('b-add3').textContent='$'+add3.toLocaleString();}
+  else document.getElementById('row3').style.display='none';
+  if(s4>0){document.getElementById('row4').style.display='flex';document.getElementById('lbl4').textContent='一對四附加費 ×'+s4+'堂';document.getElementById('b-add4').textContent='$'+add4.toLocaleString();}
+  else document.getElementById('row4').style.display='none';
+  document.getElementById('row-split').style.display=capped?'flex':'none';
+  if(sp1>0){document.getElementById('row-p1').style.display='flex';document.getElementById('lbl-p1').textContent='皮拉提斯 1 床 ×'+sp1+'堂';document.getElementById('b-p1').textContent='$'+p1.toLocaleString();}
+  else document.getElementById('row-p1').style.display='none';
+  if(sp2>0){document.getElementById('row-p2').style.display='flex';document.getElementById('lbl-p2').textContent='皮拉提斯 2 床 ×'+sp2+'堂';document.getElementById('b-p2').textContent='$'+p2.toLocaleString();}
+  else document.getElementById('row-p2').style.display='none';
+  document.getElementById('add-out').textContent=addAll>0?'$'+addAll.toLocaleString():'—';
+  document.getElementById('b-total').textContent='$'+grand.toLocaleString();
+  document.getElementById('grand-out').textContent='$'+grand.toLocaleString();
+  document.getElementById('avg-out').textContent=total>0?'重訓平均 $'+avg.toLocaleString()+' / 堂':'';
+  document.getElementById('split-out').textContent=capped?'$120':'—';
+  document.getElementById('split-out').style.color=capped?'#00A0CA':'#999';
+  document.getElementById('p-total').textContent='$'+pilates.toLocaleString();
+  const pct=Math.min(rawRent/CAP*100,100);
+  const bar=document.getElementById('cap-bar');
+  bar.style.width=pct.toFixed(1)+'%';
+  bar.className='cap-fill'+(capped?' full':'');
+  document.getElementById('bar-label').textContent='$'+rent.toLocaleString()+' / $'+CAP.toLocaleString();
+  const tag=document.getElementById('cap-tag');
+  if(capped){tag.textContent='已封頂！省 $'+(rawRent-CAP).toLocaleString();tag.className='cap-tag on';}
+  else{const rem=total>0?Math.ceil((CAP-rawRent)/BASE):35;tag.textContent='再 '+rem+' 堂即封頂';tag.className='cap-tag off';}
+}
+['s1','s2','s3','s4','sp1','sp2'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
